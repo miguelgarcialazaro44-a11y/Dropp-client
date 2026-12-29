@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropp Client: lanzador para Minecraft Java</title>
+<meta name="description" content="Lanzador para Minecraft: Java Edition en Windows. Todas las versiones, mods y perfiles separados.">
+<link rel="icon" href="logo.png">
+<style>
+  :root { --bg:#0d0b14; --panel:#1a1627; --line:#352d4e; --text:#f5f2fc; --dim:#b3adc7; --violet:#a97bff; --green:#16934a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  .wrap { width:min(1080px, 100% - 40px); margin-inline:auto; }
+  .hero { background:linear-gradient(to bottom, #0d0b1400 45%, var(--bg)), url(banner.png) center 30%/cover; min-height:min(56vw, 600px); }
+  .start { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; padding:8px 0 56px; }
+  h1, h2, h3 { font-family:Bahnschrift, "Segoe UI", system-ui, sans-serif; line-height:1.2; text-wrap:balance; margin:0; }
+  h1 { font-size:clamp(30px, 5vw, 48px); }
+  h2 { font-size:30px; margin-bottom:20px; }
+  h3 { font-size:19px; }
+  p { margin:10px 0 0; color:var(--dim); max-width:65ch; }
+  a { color:var(--violet); }
+  :focus-visible { outline:3px solid var(--violet); outline-offset:3px; border-radius:6px; }
+  .btn { display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:700; font-size:20px; padding:17px 34px; border-radius:12px; text-align:center; }
+  .btn:hover { background:#127d3e; }
+  .btn small { display:block; font-weight:400; font-size:14px; }
+  .note { border:1px solid #7a5a1e; background:#2a2010; color:#ffd58a; border-radius:12px; padding:14px 18px; margin:0 0 56px; max-width:none; }
+  section { padding:0 0 60px; }
+  .shots { display:grid; grid-template-columns:2fr 1fr; gap:16px; }
+  .shots img { width:100%; height:100%; object-fit:cover; object-position:left top; display:block; border-radius:12px; border:1px solid var(--line); }
+  .shots div { display:grid; gap:16px; }
+  dl { display:grid; grid-template-columns:200px 1fr; gap:14px 28px; margin:0; }
+  dt { font-weight:700; } dt:nth-of-type(5n+1){color:#5fd068} dt:nth-of-type(5n+2){color:#ff9a3d} dt:nth-of-type(5n+3){color:#4cc4ff} dt:nth-of-type(5n+4){color:#ff6fa8} dt:nth-of-type(5n+5){color:#ffcb45}
+  dd { margin:0; color:var(--dim); }
+  ol { padding-left:22px; color:var(--dim); margin:0; } li { margin-bottom:8px; }
+  code { overflow-wrap:anywhere; font-size:14px; color:var(--text); }
+  .en { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; margin-bottom:60px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; font-size:14px; color:var(--dim); }
+  @media (max-width:760px) { .start, .shots { grid-template-columns:1fr; } dl { grid-template-columns:1fr; gap:4px; } dd { margin-bottom:14px; } .btn { width:100%; } }
+</style>
+</head>
+<body>
+<header class="hero" role="img" aria-label="Logo de Dropp Client"></header>
+<main class="wrap">
+  <div class="start">
+    <div>
+      <h1>Todas tus versiones de Minecraft, en un solo lanzador</h1>
+      <p>Dropp Client instala el juego, el Java que necesita y tus mods. Cada perfil guarda sus mundos y ajustes por separado.</p>
+    </div>
+    <a class="btn" id="get" href="#instalar">Descargar para Windows<small>Versión 1.0.0 · 71 MB · Windows 10 y 11</small></a>
+  </div>
+
+  <p class="note"><strong>Todavía no se puede jugar.</strong> El inicio de sesión está pendiente de que Mojang lo apruebe. Puedes instalarlo y verlo, pero para jugar hará falta esa aprobación y una cuenta con Minecraft: Java Edition.</p>
+
+  <section aria-label="Capturas">
+    <div class="shots">
+      <img src="inicio.png" alt="Pantalla de inicio con el botón de jugar y las noticias">
+      <div><img src="mods.png" alt="Lista de mods instalados en un perfil"><img src="versiones.png" alt="Lista de versiones con cada cargador en su color"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué puedes hacer</h2>
+    <dl>
+      <dt>Versiones</dt><dd>Estables, snapshots y antiguas, con Fabric, Forge, NeoForge, Quilt u OptiFine.</dd>
+      <dt>Mods</dt><dd>Búscalos en Modrinth y se instalan con lo que necesitan. Avisa si alguno no es compatible.</dd>
+      <dt>Perfiles</dt><dd>Cada uno con su versión, sus mods, sus mundos y su memoria.</dd>
+      <dt>Descargas</dt><dd>Se pausan y siguen donde estaban.</dd>
+      <dt>Aspecto</dt><dd>Temas, colores, fondo y logo a tu gusto.</dd>
+    </dl>
+  </section>
+
+  <section id="instalar">
+    <h2>Instalar</h2>
+    <ol>
+      <li>Descarga <code>DroppClient.exe</code> y ábrelo. No necesita instalador ni Java.</li>
+      <li>El programa no tiene certificado de firma, así que Windows puede mostrar un aviso. Comprueba antes que lo has bajado de esta página.</li>
+      <li>Entra en Cuentas e inicia sesión con Microsoft.</li>
+    </ol>
+    <p>Huella SHA-256 del archivo: <code>36a4f7de3d275f8c914b1bc4f5e5f385f8ecdf3d048230c50b3fb3003001e693</code></p>
+  </section>
+
+  <section>
+    <h2>Tu cuenta y tus datos</h2>
+    <p>Inicias sesión en la página de Microsoft, en tu navegador. Dropp Client nunca ve tu contraseña. La sesión se guarda cifrada en tu PC y solo se envía a Microsoft, Xbox y Mojang para entrar en el juego.</p>
+    <p>No hay anuncios ni seguimiento. El estado de Discord solo muestra la versión a la que juegas y se puede apagar.</p>
+  </section>
+
+  <section class="en" lang="en">
+    <h2>About this app</h2>
+    <p>Dropp Client is a Minecraft: Java Edition launcher for Windows. Players sign in with Microsoft OAuth 2.0 in their own browser. Gameplay is locked until a signed-in account is verified to own the game, and that check is repeated every 30 days. Offline profiles are only available after it.</p>
+    <p>Passwords are never seen. Session tokens are encrypted on the player's PC and sent only to Microsoft, Xbox and Mojang services. Game files are downloaded from their official sources and are not redistributed here.</p>
+  </section>
+</main>
+<footer><div class="wrap">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div></footer>
+<script>
+  // En GitHub Pages la dirección ya dice de quién es: usuario.github.io/repositorio
+  const user = location.hostname.split('.github.io')[0], repo = location.pathname.split('/')[1];
+  if (location.hostname.endsWith('.github.io') && repo) document.getElementById('get').href = `https://github.com/${user}/${repo}/releases/latest/download/DroppClient.exe`;
+</script>
+</body>
+</html>
